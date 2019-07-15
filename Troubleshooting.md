@@ -54,3 +54,24 @@ _Note_: With Apache 2.4, the default configuration folder has changed from `/etc
     a2enconf gitlist
 
 and restart Apache.
+
+## lighttpd
+
+lighttpd does not support `.htaccess` files, thus the url-rewrite will not work and result in a 404 when accessing a repository. To fix, add this to your `lighttpd.conf`:
+
+```
+server.modules += ("mod_rewrite", "mod_access")
+
+# Configure url-rewriting
+url.rewrite-once = (
+        ...
+        "^/gitlist/(.*)$" => "/gitlist/index.php/$1"
+)
+
+# deny access to /gitlist/config.ini
+$HTTP["url"] =~ "^/gitlist/config.ini" {
+     url.access-deny = ("")
+}
+```
+
+Replace `gitlist` with your installation path.
