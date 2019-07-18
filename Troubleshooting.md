@@ -63,7 +63,7 @@ lighttpd does not support `.htaccess` files, thus the url-rewrite will not work 
 server.modules += ("mod_rewrite", "mod_access")
 
 # Configure url-rewriting
-url.rewrite-once = (
+url.rewrite-if-not-file = (
         ...
         "^/gitlist/(.*)$" => "/gitlist/index.php/$1"
 )
