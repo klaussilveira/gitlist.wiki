@@ -55,6 +55,12 @@ _Note_: With Apache 2.4, the default configuration folder has changed from `/etc
 
 and restart Apache.
 
+_Note_: The Apache `rewrite` module may have to enabled if it isnt already. Enable it with
+
+    a2enmod rewrite
+
+and restart Apache.
+
 ## lighttpd
 
 lighttpd does not support `.htaccess` files, thus the url-rewrite will not work and result in a 404 when accessing a repository. To fix, add this to your `lighttpd.conf`:
